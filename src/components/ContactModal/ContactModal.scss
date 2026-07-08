@@ -1,0 +1,251 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.contact-modal {
+  &__close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    width: 20px;
+    height: 20px;
+    background-image: url($exit);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: background-image 0.3s ease;
+  
+  &:hover {
+    background-image: url($exit-hover);
+  }
+}
+
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 200;
+  background-color: $active-green;
+  transform: translateY(-100%);
+  transition: transform 0.35s ease;
+  border-radius: 0 0 24px 24px;
+  overflow: hidden;
+
+  &--open {
+    transform: translateY(0);
+  }
+
+  &__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 190;
+    background-color: rgba(0, 0, 0, 0.75);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+
+    &--visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  &__container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding-block: 36px;
+
+    @include tablet {
+      flex-wrap: wrap;
+    }
+  }
+
+
+  // ===== Форма: сетка "заголовок сверху, поля в ряд снизу" =====
+  &__form {
+    display: grid;
+    grid-template-columns: minmax(180px, 260px) 1fr auto;
+    grid-template-areas:
+      'title title title'
+      'name textarea submit'
+      'phone textarea submit';
+    column-gap: 24px;
+    row-gap: 16px;
+    align-items: stretch;
+    width: 100%;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        'title'
+        'name'
+        'phone'
+        'textarea'
+        'submit';
+    }
+  }
+
+  &__title {
+    grid-area: title;
+    font-size: 26px;
+    font-weight: 700;
+    color: $black;
+    margin: 0;
+  }
+
+  &__input {
+    grid-area: name;
+    height: 56px;
+    padding: 0 20px;
+    background: transparent;
+    border: 1.5px solid $black;
+    color: $black;
+    font-size: 15px;
+
+    &::placeholder {
+      color: rgba(19, 21, 22, 0.6);
+    }
+
+    &--phone {
+      grid-area: phone;
+      background-color: rgba(0, 0, 0, 0.12);
+      border-color: transparent;
+    }
+  }
+
+  &__textarea {
+    grid-area: textarea;
+    resize: none;
+    padding: 16px 20px;
+    background: transparent;
+    border: 1.5px solid $black;
+    color: $black;
+    font-size: 15px;
+    min-height: 100%;
+
+    &::placeholder {
+      color: rgba(19, 21, 22, 0.6);
+    }
+
+    @include tablet {
+      min-height: 100px;
+    }
+  }
+
+  &__submit {
+    grid-area: submit;
+    height: 40px;
+    min-width: 160px;
+    margin-top: 90px;
+    background-color: $black;
+    color: $active-green;
+    font-size: 16px;
+    font-weight: 700;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.85;
+      background-color: transparent;
+      color: $black-other;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  &__success {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    padding-block: 12px;
+  
+    &-icon {
+      color: $black;
+    }
+  
+    &-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: $black;
+      margin: 0;
+    }
+  
+    &-text {
+      font-size: 16px;
+      color: $black;
+      margin: 0;
+      max-width: 300px;
+    }
+  
+    &-close {
+      width: 100%;
+      height: 56px;
+      background-color: $black;
+      color: $active-green;
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 8px;
+      transition: opacity 0.2s ease;
+  
+      &:hover {
+        opacity: 0.85;
+        background-color: transparent;
+        color: $black;
+      }
+    }
+  }
+  @include mobile {
+    top: auto;
+    bottom: 0;
+    border-radius: 24px 24px 0 0;
+    transform: translateY(100%); 
+
+    .contact-modal__arrow {
+      transform: rotate(90deg);
+    }
+
+    &.contact-modal--open {
+    transform: translateY(0);
+    }
+  }
+
+  &.contact-modal--success {
+    top: 50%;
+    left: 50%;
+    width: 380px;
+    max-width: 90vw;
+    border-radius: 16px;
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0;
+    pointer-events: none;
+
+    &.contact-modal--open {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @include mobile {
+      top: auto;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      border-radius: 24px 24px 0 0;
+      transform: translateY(100%);
+      opacity: 1;
+
+      &.contact-modal--open {
+        transform: translateY(0);
+      }
+    }
+  }
+
+}

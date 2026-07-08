@@ -1,0 +1,62 @@
+// Цвета
+$white: #FFFFFF;
+$black: #000000;
+$black-other: #131516;
+$gray-900: #1A1A1A;
+$gray-700: #4D4D4D;
+$gray-300: #D9D9D9;
+$gray-100: #F5F5F5;
+$gray-200: #4E4E4E;
+$gray-500: #D2D2D2;
+$accent-blue: #2D7FFF;
+$accent-hover: #1A5FD9;
+$success-green: #28A745;
+$active-green: #00FFA3;
+$hero-blue: #000AFF;
+
+// Шрифты
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+// Размеры текста
+$text-xs: 12px;
+$text-sm: 14px;
+$text-base: 16px;
+$text-lg: 18px;
+$text-xl: 20px;
+$text-2xl: 24px;
+$text-3xl: 32px;
+$text-4xl: 40px;
+$text-5xl: 48px;
+$text-72: 72px;
+
+// Отступы
+$spacing-4: 4px;
+$spacing-8: 8px;
+$spacing-12: 12px;
+$spacing-16: 16px;
+$spacing-20: 20px;
+$spacing-24: 24px;
+$spacing-30: 30px;
+$spacing-32: 32px;
+$spacing-40: 40px;
+$spacing-48: 48px;
+$spacing-64: 64px;
+$spacing-80: 80px;
+$spacing-120: 120px;
+$spacing-160: 160px;
+
+// Брейкпоинты
+$mobile: 768px;
+$tablet: 1024px;
+$desktop: 1200px;
+
+// Контейнер
+$container-width: 1200px;
+$container-padding: 20px;
+
+// Ассеты
+$hero-bg: '../Hero/Image.svg';
+$about-bg: '../About/Image.svg';
+$exit: '../ContactModal/Property 1=Default.svg';
+$exit-hover: '../ContactModal/Property 1=Hover.svg';
+$cursor: '../ContactModal/Cursor.svg';

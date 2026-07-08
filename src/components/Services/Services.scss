@@ -1,0 +1,82 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.services {
+  background-color: $black;
+  padding-block: 80px;
+
+  &__icon {
+    @include mobile {
+    transform: rotate(90deg);
+    margin-left: 240px;
+   }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 48px;
+    row-gap: 64px;
+    list-style: none;
+    padding: 0;
+
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 32px;
+      row-gap: 40px;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__item {
+    list-style: none;
+  }
+
+  &__title {
+    font-size: 22px;
+    font-weight: 700;
+    color: $active-green;
+    margin: 0 0 16px;
+
+    &--blue {
+      color: #000AFF;
+    }
+  }
+
+  &__desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: $white;
+    max-width: 280px;
+    margin: 0;
+  }
+
+  &__item--cta {
+    display: flex;
+    align-items: stretch;
+  }
+
+  &__cta-button {
+    background-color: transparent;
+    color: $white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 277px;
+    height: 60px;
+    padding: 16px 24px;
+    border: 1.5px solid $white;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      border-color: $active-green;
+      color: $active-green;
+    }
+  }
+}

@@ -1,0 +1,240 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  padding: $spacing-20 0;
+  position: fixed;
+  top: 0;
+  left: 0;               
+  width: 100%;
+  background: $black-other;
+  backdrop-filter: blur(12px);
+  z-index: 100;
+  transform: translateY(0);              
+  transition: transform 0.3s ease;
+
+  &--hidden {
+    transform: translateY(-100%);
+  }
+  
+  .container {
+    @include flex-between;
+  }
+  
+  .logo {
+    width: 220px;
+    height: 30px;
+  }
+  
+  .nav {
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    margin-left: 60px;
+    color: $white;
+  
+    &-group {
+      display: flex;
+      align-items: center;
+      gap: $spacing-30; 
+      
+      &--main {
+        margin-left: 180px;
+      }
+    }
+
+    &-link {
+      font-size: $text-sm;
+      font-weight: 500;
+      padding: $spacing-8 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s ease;
+      position: relative;
+      color: $white;
+      background: none;
+      border: none;
+      font-family: inherit;
+  
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: $white;
+        transition: width 0.3s ease;
+      }
+  
+      &:hover {
+        color: $white;
+  
+        &::after {
+          width: 100%;
+        }
+      }
+  
+      &.active {
+        color: $active-green;
+  
+        &::after {
+          width: 100%;
+          background: $active-green;
+        }
+      }
+    }
+  }
+  
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    @include button-reset;
+    padding: $spacing-8;
+    background: none;
+    border: none;
+    cursor: pointer;
+    
+    span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: $white;
+      transition: all 0.3s ease;
+      border-radius: 2px;
+    }
+    
+    &.active {
+      span {
+        &:nth-child(1) {
+          transform: rotate(45deg) translate(5px, 5px);
+        }
+        &:nth-child(2) {
+          opacity: 0;
+        }
+        &:nth-child(3) {
+          transform: rotate(-45deg) translate(5px, -5px);
+        }
+      }
+    }
+  }
+
+  &--sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+  
+    &-visible {
+      transform: translateY(0);
+    }
+  }
+  
+  // ★★★ АДАПТИВ ДЛЯ ПЛАНШЕТОВ И МОБИЛЬНЫХ ★★★
+  @include mobile {
+    .nav {
+      display: none;
+      position: fixed; 
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      flex-direction: column;
+      justify-content: center; 
+      align-items: center;
+      margin-left: 0;
+      background: $white;
+      padding: $spacing-40;
+      gap: $spacing-32;
+      height: 100vh;
+      z-index: 99;
+
+      &-group--main {
+        margin-bottom: 50px;
+      }
+  
+      &.open {
+        display: flex;
+      }
+  
+      &-group {
+        flex-direction: column;
+        align-items: center;
+        gap: $spacing-12;
+        margin-left: 0 !important; 
+      }
+  
+      &-link {
+        font-size: $text-2xl;
+        font-weight: 600;
+        width: 100%;
+        padding: $spacing-12 0;
+        text-align: center;
+        border-bottom: 2px solid transparent;
+        color: $black;
+        display: block;
+  
+        &:last-child {
+          border-bottom: none;
+        }
+  
+        &::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: $black;
+        transition: width 0.3s ease;
+        }
+  
+        &:hover {
+          color: $black;
+          &::after {
+            width: 100%;
+          }
+        }
+  
+        &.active {
+          &::after {
+            width: 100%;
+            color: $active-green;
+          }
+        }
+      }
+    }
+  
+    .menu-toggle {
+      display: flex;
+      z-index: 100;
+      
+      span {
+        background: $white;
+      }
+    }
+  }
+}
+
+// ★★★ КРЕСТИК ЗАКРЫТИЯ ★★★
+.nav-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  
+  img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+  }
+  
+}
+

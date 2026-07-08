@@ -1,0 +1,53 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.news {
+  background-color: $black-other;
+
+  &__icon {
+    margin-bottom: 60px;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__date {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 20px;
+    color: $gray-200;
+  }
+
+  &__title {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: $white;
+    margin: 0 0 24px;
+
+    &--accent {
+      color: $active-green;
+    }
+  }
+
+  &__text {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    color: $white
+  }
+}

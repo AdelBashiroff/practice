@@ -1,0 +1,115 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  background-color: $black-other;
+  padding-block: 120px 80px;
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 32px;
+
+    @include tablet {
+      flex-wrap: wrap;
+    }
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-24;
+      padding-bottom: 24px;
+    }
+  }
+
+  &__logo {
+    flex-shrink: 0;
+    display: inline-flex;
+  }
+
+  &__logo-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid $white;
+    transform: rotate(45deg);
+  }
+
+  .nav {
+    height: 25px;
+    display: flex;
+    gap: $spacing-30;
+    align-items: center;
+    color: $white;
+
+    @include mobile {
+      height: auto;
+      flex-wrap: wrap;
+      row-gap: $spacing-16;
+      column-gap: $spacing-24;
+    }
+
+    &-link {
+      font-size: $text-sm;
+      font-weight: 500;
+      padding: $spacing-8 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s ease;
+      position: relative;
+      color: $white;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: $white;
+        transition: width 0.3s ease;
+      }
+
+      &:hover {
+        color: $white;
+
+        &::after {
+          width: 100%;
+        }
+      }
+
+      &.active {
+        color: $active-green;
+
+        &::after {
+          width: 100%;
+          background: $active-green;
+        }
+      }
+    }
+  }
+
+  &__socials {
+    display: block;
+    height: $text-2xl;
+    width: auto;
+
+    @include mobile {
+      margin-top: $spacing-8;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+    

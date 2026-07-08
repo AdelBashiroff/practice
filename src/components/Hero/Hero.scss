@@ -1,0 +1,235 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background-image: url($hero-bg);
+  background-color: $black-other;
+  object-fit: contain;
+  background-repeat: no-repeat;
+  background-position: left;
+  padding: $spacing-80 0 $spacing-64;
+  
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: $container-width;
+    margin: 0 auto;
+    padding: 0 $container-padding;
+  }
+
+  &__bg-words {
+    position: absolute;
+    top: -21px;
+    right: 20%;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+    
+
+    li {
+      font-size: clamp(32px, 5vw, 64px); // мин    предпочт.  макс
+      color: $hero-blue; 
+      white-space: nowrap;
+      opacity: 0.2;
+    }
+
+
+}
+  
+ 
+  &-title {
+    font-size: $text-5xl;
+    font-weight: 600;
+    color: $white;
+    margin-bottom: $spacing-30;
+    text-align: left;
+    max-width: 688px;
+  }
+
+  
+  // Слова-действия
+  &-actions {
+    display: flex;
+    justify-content: left;
+    gap: $spacing-32;
+    flex-wrap: wrap;
+  
+    &__item {
+      display: flex;
+      align-items: center;
+      gap: $spacing-16;
+      position: relative;
+  
+      &:first-child {
+        .hero-actions__arrow {
+          display: none;
+        }
+      }
+  
+      &:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: -$spacing-16;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 2px;
+        height: 20px;
+        background: $gray-300;
+      }
+    }
+  
+    span {
+      font-size: $text-2xl;
+      font-weight: 400;
+      color: $white;
+    }
+
+  }
+  
+  // Сетка карточек
+  & .hero__cards {
+    margin-top: $spacing-160;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $spacing-30;
+    position: relative;
+    z-index: 1;
+  }
+  
+  // Карточка услуги
+  .hero__card {
+    width: 100%;      
+    min-height: 100px; 
+    color: $active-green;
+    background: rgba(70, 72, 74, 0.55);
+    border-left: 4px solid $active-green;
+    padding: $spacing-12 $spacing-24;
+    text-align: center;
+    transition: all 0.3s ease;
+    list-style: none;
+  
+    p {
+      color: $active-green;
+      text-align: left;
+      font-size: $text-2xl;
+      font-weight: 500;
+    }
+  }
+  
+
+  @include tablet {
+    padding: $spacing-64 0 $spacing-48;
+
+    &__bg-words {
+      display: none;
+    }
+  
+    &-title {
+      font-size: $text-3xl;
+      max-width: 100%;
+      position: absolute;
+      margin-top: -120px;
+    }
+  
+    &-actions {
+      gap: $spacing-24;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-20;
+      margin-top: 180px;
+
+      &__item {
+        &:first-child {
+          .hero-actions__arrow {
+            display: block; 
+          }
+        }
+  
+        &::after {
+          display: none; 
+        }
+      }
+      
+      span {
+        font-size: $text-base;
+  
+        &:not(:last-child)::after {
+          right: -$spacing-12;
+          height: 16px;
+        }
+      }
+    }
+  
+    .hero__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $spacing-16;
+      margin-top: $spacing-80;
+    }
+  }
+  
+
+  @include mobile {
+    padding: $spacing-48 0 $spacing-32;
+    
+
+    &__bg-words {
+      display: none;
+    }
+
+  
+    &-title {
+      font-size: $text-3xl;
+      text-align: left;
+      max-width: 100%;
+      margin-top: -120px;
+      
+    }
+  
+    &-actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-20;
+      margin-top: 180px;
+
+      &__item {
+        &:first-child {
+          .hero-actions__arrow {
+            display: block; 
+          }
+        }
+  
+        &::after {
+          display: none; 
+        }
+      }
+  
+      span {
+        font-size: $text-base;
+        gap: $spacing-16;
+      }
+    }
+  
+    .hero__cards {
+      grid-template-columns: 1fr;
+      gap: $spacing-12;
+      margin-top: $spacing-80;
+    }
+  
+    .hero__card {
+      padding: $spacing-20 $spacing-16;
+      text-align: left;
+  
+      p {
+        font-size: $text-base;
+      }
+    }
+  }
+}
+

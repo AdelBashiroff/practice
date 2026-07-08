@@ -1,0 +1,93 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use '../components/Header/Header' as *;
+@use '../components/Hero/Hero' as *; 
+@use '../components/Services/Services' as *;
+@use '../components/ContactModal/ContactModal' as *;
+@use '../components/Footer/Footer' as *;
+@use '../components/About/About' as *;
+@use '../components/ProjectSlider/ProjectSlider' as *;
+
+// Глобальный сброс
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body, body:has(.nav.open) {
+  overflow-x: hidden;
+  max-width: 100%;
+} // защитный барьер от горизонтального скролла за границы экрана
+
+a,
+button,
+[role='button'],
+input[type='submit'],
+.clickable {
+  cursor: url('../components/ContactModal/Cursor.svg') 0 0, pointer;
+}
+
+body {
+  font-family: $font-family;
+  color: $gray-900;
+  background: $white;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  @include container;
+}
+
+// Типографика
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 { font-size: $text-5xl; }
+h2 { font-size: $text-4xl; }
+h3 { font-size: $text-2xl; }
+h4 { font-size: $text-xl; }
+
+p {
+  font-size: $text-base;
+  color: $gray-700;
+}
+
+a {
+  @include link-reset;
+}
+
+// Кнопки
+.btn {
+  @include button-reset;
+  display: inline-block;
+  padding: $spacing-12 $spacing-32;
+  font-size: $text-base;
+  font-weight: 500;
+  border-radius: 8px;
+  background: $accent-blue;
+  color: $white;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: $accent-hover;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(45, 127, 255, 0.3);
+  }
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid $accent-blue;
+  color: $accent-blue;
+  
+  &:hover {
+    background: $accent-blue;
+    color: $white;
+  }
+}
